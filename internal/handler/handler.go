@@ -19,6 +19,16 @@ type createTaskRequest struct {
 	URLs []string `json:"urls"`
 }
 
+// CreateTask godoc
+// @Summary Create a new download task
+// @Description Create a new task to download files from provided URLs
+// @Tags tasks
+// @Accept json
+// @Produce json
+// @Param body body createTaskRequest true "URLs to download"
+// @Success 201 {object} models.Task "Task created"
+// @Failure 400 {object} map[string]string "Invalid input"
+// @Router /api/v1/tasks [post]
 func (h *TaskHandler) CreateTask(w http.ResponseWriter, r *http.Request) {
 	var req createTaskRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -37,6 +47,15 @@ func (h *TaskHandler) CreateTask(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, task)
 }
 
+// GetTasks godoc
+// @Summary Get list of all download tasks
+// @Description Get a list of all download tasks with their current status
+// @Tags tasks
+// @Accept json
+// @Produce json
+// @Success 200 {array} models.Task "List of tasks"
+// @Failure 500 {object} map[string]string "Internal error"
+// @Router /api/v1/tasks [get]
 func (h *TaskHandler) GetTasks(w http.ResponseWriter, r *http.Request) {
 	tasks, err := h.svc.GetTasks(r.Context())
 	if err != nil {
@@ -46,6 +65,17 @@ func (h *TaskHandler) GetTasks(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, tasks)
 }
 
+// GetTaskByID godoc
+// @Summary Get task by ID
+// @Description Get detailed information about a specific download task
+// @Tags tasks
+// @Accept json
+// @Produce json
+// @Param id path string true "Task ID"
+// @Success 200 {object} models.Task "Task details"
+// @Failure 400 {object} map[string]string "Invalid ID"
+// @Failure 404 {object} map[string]string "Task not found"
+// @Router /api/v1/tasks/{id} [get]
 func (h *TaskHandler) GetTaskByID(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	if id == "" {

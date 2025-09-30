@@ -14,6 +14,14 @@ import (
 	"gitlab.com/GoncharovFyodor/2025-09-26-download-service/internal/service"
 )
 
+// @title Download Service API
+// @version 1.0
+// @description API для сервиса загрузки файлов по URL
+// @termsOfService http://swagger.io/terms/
+
+// @host localhost:8080
+// @BasePath /api/v1
+// @schemes http
 func main() {
 	if err := os.MkdirAll("data", 0755); err != nil {
 		log.Fatalf("не удалось создать директорию для данных: %v", err)
@@ -35,9 +43,9 @@ func main() {
 	h := handler.NewTaskHandler(srv)
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /tasks", h.GetTasks)
-	mux.HandleFunc("GET /tasks/{id}", h.GetTaskByID)
-	mux.HandleFunc("POST /tasks", h.CreateTask)
+	mux.HandleFunc("GET /api/v1/tasks", h.GetTasks)
+	mux.HandleFunc("GET /api/v1/tasks/{id}", h.GetTaskByID)
+	mux.HandleFunc("POST /api/v1/tasks", h.CreateTask)
 
 	server := &http.Server{
 		Addr:    ":8080",
